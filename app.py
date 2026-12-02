@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, request
+from flask import Flask, render_template, redirect, request, session
 from gpiozero import LED
 from random import choice
 import sqlite3
@@ -24,6 +24,7 @@ def index():
     vis += 1
 
     return render_template("index.html",
+                           user=session.get('login'),
                            led_status=led.is_lit,
                            visitas=vis,
                            curiosidade=curiosidade)
@@ -59,6 +60,7 @@ def login():
         connection.close()
 
         if user:
+            session['login'] = login
             return redirect('/')
         return "Invalid login"
 
