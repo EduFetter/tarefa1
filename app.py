@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect
+from flask import Flask, render_template, redirect, request
 from gpiozero import LED
 from random import choice
 
@@ -40,8 +40,11 @@ def led_page(status):
     else:
         return "ERROR", 404
 
-@app.route('/login')
+@app.route('/login', methods=['GET', 'POST'])
 def login():
+    if request.method == 'POST':
+        return request.form["name"]
+
     return render_template("login.html")
 
 app.run(host="0.0.0.0", port=8082,  debug=True, use_reloader=False) 
