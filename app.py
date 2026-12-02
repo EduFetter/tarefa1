@@ -1,6 +1,7 @@
 from flask import Flask, render_template, redirect, request
 from gpiozero import LED
 from random import choice
+import sqlite3
 
 led = LED(17)  # GPIO pin for the LED
 
@@ -45,7 +46,7 @@ def login():
     if request.method == 'POST':
         login = request.form["name"]
         password = request.form["password"]
-        
+
         connection = sqlite3.connect("db.sqlite3")
         cursor = connection.cursor()
 
