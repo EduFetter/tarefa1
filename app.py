@@ -15,7 +15,7 @@ curiosidades = [
 ]
 
 app = Flask(__name__)
-
+app.secret_key = "Gidsel"
 
 @app.route('/')
 def index():
