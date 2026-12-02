@@ -43,7 +43,23 @@ def led_page(status):
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        return request.form["name"]
+        login = request.form["name"]
+        password = request.form["password"]
+        
+        connection = sqlite3.connect("db.sqlite3")
+        cursor = connection.cursor()
+
+        command = "SELECT * FROM Users WHERE login = ? AND password = ?"
+        data = (login, password)
+
+        cursor.execute(command, data)
+        user = cursor.fetchone()
+
+        connection.close()
+
+        if user:
+            return redirect('/')
+        return "Invalid login"
 
     return render_template("login.html")
 
