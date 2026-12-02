@@ -40,5 +40,8 @@ def led_page(status):
     else:
         return "ERROR", 404
 
+@app.route('/login')
+def login():
+    return render_template("login.html")
 
 app.run(host="0.0.0.0", port=8082,  debug=True, use_reloader=False) 
