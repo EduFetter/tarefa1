@@ -40,7 +40,13 @@
 
             <div class = "bg-sky-500">
                 <h2 class = "text-xl font-bold text-purple-600 ">Led</h2>
-                <p>Estado do LED: {{ led_status }}</p>
+                <p>LED está
+                    {% if led_status %}
+                        <span>🟢</span>
+                    {% else %}
+                        <span>🔴</span>
+                    {% endif %}
+                </p>
             </div>
 
         </div>

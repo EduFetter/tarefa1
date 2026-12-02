@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect
 from gpiozero import LED
 from random import choice
 
@@ -33,10 +33,10 @@ def led_page(status):
     global led
     if status == "ON":
         led.on()
-        return "LED ligado"
+        return redirect('/')
     elif status == "OFF":
         led.off()
-        return "LED desligado"
+        return redirect('/')
     else:
         return "ERROR", 404
 
